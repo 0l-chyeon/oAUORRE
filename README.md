@@ -106,3 +106,30 @@ affect the results, because the regressors are standardised. The original refere
 ## Citation
 
 Please cite the paper above if you use this code.
+
+## Supplementary material
+
+After running all parts of the numerical study, generate the submission-ready
+supplement (Tables S1–S5), the complete numerical CSV files and the truncation check:
+
+```sh
+python make_supplement.py
+```
+
+Outputs are written to `results/supplementary/`. Table S1 distinguishes exact
+canonical moments from cumulant-aggregation (CA) moment approximations for
+original coefficients. Table S2 includes the additional 2.5% and 10% quantiles;
+the CSV contains all four levels. Table S3 includes all 32 configurations,
+four probability levels and seven methods. Tables S4 and S5 contain the full
+eigenvector matrices. Unavailable quantiles remain missing (not zero).
+PAN4 results outside the positivity region are diagnostics only.
+
+To compare with the earlier revision's CSV files (optional):
+
+```sh
+python make_supplement.py --baseline /path/to/earlier/results
+```
+
+This additionally produces a per-column comparison CSV and a reproduction audit
+PDF. Numerical differences are reported, not suppressed; computing times are
+excluded from the comparison.
