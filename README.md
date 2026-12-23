@@ -133,3 +133,19 @@ python make_supplement.py --baseline /path/to/earlier/results
 This additionally produces a per-column comparison CSV and a reproduction audit
 PDF. Numerical differences are reported, not suppressed; computing times are
 excluded from the comparison.
+
+## Second-round reviewer diagnostics
+
+One script reproduces the four final verification checks:
+
+```sh
+python3 revision2.py
+```
+
+Run a selected check, for example `python3 revision2.py hankel`, or use
+`python3 revision2.py --skip-full-lr` to omit the longer LR table rerun.
+Results are isolated in `results/revision2/`, with separate folders for
+Hankel/Hermite, Monte Carlo precision, Lugannani–Rice and residual degrees
+of freedom. The original CSV snapshots used for LR reproduction comparisons
+are in `reference/first_revision/`. See [REVISION2.md](REVISION2.md) for
+the complete output index, commands, scope and limitations.
