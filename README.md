@@ -22,7 +22,7 @@ probabilities of each coefficient. It also reproduces every table and figure in 
 | Core | `datasets.py` | Loads and fits the benchmark data sets |
 | 1 | `reproduce.py` | Reproduces the paper's numerical results |
 | 2 | `make_supplement.py` | Generates the supplementary material |
-| 3 | `additional_computing.py` | Runs the four additional reviewer-requested verification checks |
+| 3 | `additional_computing.py` | Runs four additional numerical verification checks |
 | Guide | [ADDITIONAL_COMPUTATIONS.md](ADDITIONAL_COMPUTATIONS.md) | Methods and output index of the additional verification |
 
 ## Installation and execution order
@@ -133,7 +133,7 @@ Please cite the paper above if you use this code.
 
 ## Supplementary material
 
-After running all parts of the numerical study, generate the submission-ready
+After running all parts of the numerical study, generate the
 supplement (Tables S1–S5), the complete numerical CSV files and the truncation check:
 
 ```sh
@@ -148,7 +148,7 @@ four probability levels and seven methods. Tables S4 and S5 contain the full
 eigenvector matrices. Unavailable quantiles remain missing (not zero).
 PAN4 results outside the positivity region are diagnostics only.
 
-To compare with the earlier revision's CSV files (optional):
+To compare with reference CSV files (optional):
 
 ```sh
 python3 make_supplement.py --baseline /path/to/earlier/results
@@ -158,9 +158,9 @@ This additionally produces a per-column comparison CSV and a reproduction audit
 PDF. Numerical differences are reported, not suppressed; computing times are
 excluded from the comparison.
 
-## Second-round reviewer diagnostics
+## Additional computations
 
-One script reproduces the four final verification checks:
+Run the four additional numerical verification checks:
 
 ```sh
 python3 additional_computing.py

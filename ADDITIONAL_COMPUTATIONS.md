@@ -1,6 +1,6 @@
-# Second-round reviewer verification
+# Additional computations
 
-The final verification consists of four checks: (1) Hankel versus Hermite at degrees 4, 6 and 8; (2) Monte Carlo quantile precision; (3) the Lugannani–Rice mean limit and saddlepoint quantiles; (4) residual degrees of freedom.
+The additional numerical verification consists of four checks: (1) Hankel versus Hermite at degrees 4, 6 and 8; (2) Monte Carlo quantile precision; (3) the Lugannani–Rice mean limit and saddlepoint quantiles; (4) residual degrees of freedom.
 
 ## Reproduction
 
@@ -18,9 +18,9 @@ for a quicker run omitting Tables 7, 9, 10 and 11.
 
 All diagnostic output is written by default to `results/revision2/`; override
 with `--output PATH`. The five CSV snapshots in `table_result/`
-are the original first-revision comparison inputs, not new results.
+are reference inputs, not newly generated results.
 Override them with `--baseline PATH` if required. The original production
-functions and generated first-revision CSVs are not overwritten.
+functions and main numerical results are not overwritten.
 
 ## Hankel degree 4, 6, 8
 
@@ -32,16 +32,15 @@ functions and generated first-revision CSVs are not overwritten.
 
 ## LR formula
 
-The continuous upper-tail limit is 1/2 - gamma1/(6 sqrt(2 pi)). Evaluate the actual production sp_curve at t=0 and compare it with an independent algebraically rationalized, cancellation-resistant version of the ordinary LR expression. For each of 44 inputs and J=4 and 6, replace every |t|<0.002 upper-tail entry by NaN and recompute the quantiles. The code's q_sp selects t>0.002 or t<-0.002, so the mean correction is not used by the quantile inversion. Density plots use the density returned by sp_curve, not the LR tail array. This reasoning applies to all current production quantile calls, including inference. The actual Table 5 SP4/SP6 quantiles are independently recomputed against the original CSV; the default run also reruns the additional SP-dependent tables. This does not prove what an unavailable pre-revision historical script used.
+The continuous upper-tail limit is 1/2 - gamma1/(6 sqrt(2 pi)). Evaluate the actual production sp_curve at t=0 and compare it with an independent algebraically rationalized, cancellation-resistant version of the ordinary LR expression. For each of 44 inputs and J=4 and 6, replace every |t|<0.002 upper-tail entry by NaN and recompute the quantiles. The code's q_sp selects t>0.002 or t<-0.002, so the mean correction is not used by the quantile inversion. Density plots use the density returned by sp_curve, not the LR tail array. This reasoning applies to all current production quantile calls, including inference. The actual Table 5 SP4/SP6 quantiles are independently recomputed against the original CSV; the default run also reruns the additional SP-dependent tables.
 
 ## Degrees of freedom
 
 For all five data sets, independently construct [1, Z] with the standardized predictors Z and fit OLS via least squares. Verify its rank p+1, regression slopes, residual sum of squares and unbiased residual variance against the current fit_model. Simulate independent Gaussian errors in observation space and project onto the residual subspace (200,000 draws per data set); compare the empirical mean and variance of the residual sum of squares scaled by sigma² with chi-square(df).
 - The no-intercept theoretical model has nu=n-p.
 - The centred/standardized data with an estimated intercept and p slope predictors have nu=n-p-1.
-- The general convention is nu=n-rank(D), D the actual fitted full design matrix. In the canonical centred model the slopes still number p. Do not blindly redefine p or change p in the ridge numerator.
-- The real-data simulation and exact moments receive f.v from the actual fit; the controlled study supplies nu directly (8 or 50), not from a fictional sample size.
-- The manuscript should distinguish these conventions and write the residual variance and chi-square law using nu in Sections 2.3, 2.4 and 5.2 (and any remaining relevant mentions). No original manuscript was edited.
+- The general convention is nu=n-rank(D), D the actual fitted full design matrix. In the canonical centred model the slopes still number p. The ridge numerator uses the number of slope predictors p.
+- The real-data simulation and exact moments receive f.v from the actual fit; the controlled study supplies nu directly (8 or 50), as the residual degrees of freedom.
 
 ## Output CSV index
 
@@ -61,11 +60,11 @@ All paths are relative to `results/revision2/`.
 | 03_lugannani_rice | mean_region_quantile_invariance.csv | 88 SP4/SP6 cases; exclusion of near-mean values |
 | 03_lugannani_rice | table05_saddlepoint_quantile_reproduction.csv | 96 original Table 5 SP4/SP6 quantile comparisons |
 | 03_lugannani_rice | tables07_09_10_11_saddlepoint_reproduction.csv | Column-level checks against reference snapshots |
-| 03_lugannani_rice/recomputed_first_revision_tables | table07_controlled.csv, table09_sensitivity.csv, table10_misspecification.csv, table11_inference.csv | Recomputed first-revision tables, retained with original manuscript table numbering |
+| 03_lugannani_rice/recomputed_first_revision_tables | table07_controlled.csv, table09_sensitivity.csv, table10_misspecification.csv, table11_inference.csv | Recomputed numerical tables with the original paper table numbering |
 | 04_residual_df | residual_df_and_independent_ols_comparison.csv | Five data sets; rank, degrees of freedom, and independent OLS checks |
 | 04_residual_df | residual_chi_square_monte_carlo_validation.csv | Five data sets; empirical vs theoretical chi-square moments |
 
 The Hankel and Monte Carlo figures are in their corresponding directories.
 `environment.json` records the versions, sample sizes and selected checks.
 The full run uses the existing production functions and does not change
-the estimator, the manuscript or the first-revision reproduction script.
+the estimator or the main reproduction script.

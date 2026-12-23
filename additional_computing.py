@@ -1,7 +1,7 @@
-"""Reproduce the four second-round reviewer checks.
+"""Run four additional numerical verification checks.
 
 python3 additional_computing.py [hankel mc lr df] [--skip-full-lr]
-Outputs are isolated from the first revision. The default run includes the
+Outputs are isolated from the main numerical study. The default run includes the
 full LR table reproduction. See ADDITIONAL_COMPUTATIONS.md for methods and file names.
 """
 import argparse
@@ -346,7 +346,7 @@ def lr():
                                 finite_quantiles=int(np.isfinite(qu).sum())))
     save(rows,"03_lugannani_rice/mean_limit_formula_verification");save(effects,"03_lugannani_rice/mean_region_quantile_invariance")
     # Recalculate Table 5 SP outputs directly from the existing fitted models
-    # and compare with the first revision (all 48 entries for each SP method).
+    # and compare with the reference results (all 48 entries for each SP method).
     base=pd.read_csv(BASELINE/"table05_quantiles.csv")
     comp=[]
     for name in PRIMARY:
@@ -422,7 +422,7 @@ def full_lr():
             diff=np.abs(x-y);rows.append(dict(table=name,column=col,n=len(x),max_abs_diff=np.nanmax(diff) if np.isfinite(diff).any() else np.nan,
                                                allclose=np.allclose(x,y,rtol=1e-8,atol=1e-8,equal_nan=True)))
     result=save(rows,"03_lugannani_rice/tables07_09_10_11_saddlepoint_reproduction")
-    assert result.allclose.all(), "first-revision SP table reproduction differs"
+    assert result.allclose.all(), "reference SP table reproduction differs"
 
 def plot_results(parts):
     os.environ.setdefault("MPLCONFIGDIR",tempfile.gettempdir()+"/oauorre_mpl")
@@ -476,7 +476,7 @@ def main():
                          "table10_misspecification.csv", "table11_inference.csv"]
         missing = [name for name in required if not (BASELINE / name).exists()]
         if missing:
-            p.error(f"missing first-revision reference CSVs: {missing}; specify --baseline")
+            p.error(f"missing reference CSVs: {missing}; specify --baseline")
     import importlib.metadata
     meta = dict(seed=SEED, python=platform.python_version(), numpy=np.__version__,
                 scipy=scipy.__version__, pandas=pd.__version__,
