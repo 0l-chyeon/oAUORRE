@@ -1,4 +1,4 @@
-# First-revision reference CSVs
+# Reference CSVs
 
 These five files are unchanged snapshots of the locally generated first-revision
 tables in `results/`. They are comparison inputs for `additional_computing.py`, not new
