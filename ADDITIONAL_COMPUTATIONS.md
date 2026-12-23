@@ -8,16 +8,16 @@ From the repository root, install the dependencies and run:
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 revision2.py
+python3 additional_computing.py
 ```
 
 The default run includes the full LR reproduction (Tables 5, 7, 9, 10 and 11).
-Run a selected check with `python3 revision2.py hankel`, `mc`, `lr`, or `df`
-(or specify multiple check names). Use `python3 revision2.py --skip-full-lr`
+Run a selected check with `python3 additional_computing.py hankel`, `mc`, `lr`, or `df`
+(or specify multiple check names). Use `python3 additional_computing.py --skip-full-lr`
 for a quicker run omitting Tables 7, 9, 10 and 11.
 
 All diagnostic output is written by default to `results/revision2/`; override
-with `--output PATH`. The five CSV snapshots in `reference/first_revision/`
+with `--output PATH`. The five CSV snapshots in `table_result/`
 are the original first-revision comparison inputs, not new results.
 Override them with `--baseline PATH` if required. The original production
 functions and generated first-revision CSVs are not overwritten.

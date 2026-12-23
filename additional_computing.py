@@ -1,8 +1,8 @@
 """Reproduce the four second-round reviewer checks.
 
-python3 revision2.py [hankel mc lr df] [--skip-full-lr]
+python3 additional_computing.py [hankel mc lr df] [--skip-full-lr]
 Outputs are isolated from the first revision. The default run includes the
-full LR table reproduction. See REVISION2.md for methods and file names.
+full LR table reproduction. See ADDITIONAL_COMPUTATIONS.md for methods and file names.
 """
 import argparse
 import json
@@ -27,7 +27,7 @@ from datasets import SOURCES, fit, load
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "revision2"
-BASELINE = ROOT / "reference" / "first_revision"
+BASELINE = ROOT / "table_result"
 SEED = 20260713
 ALPHA = np.array([.01, .025, .05, .10])
 PROBS = np.r_[1 - ALPHA, ALPHA]

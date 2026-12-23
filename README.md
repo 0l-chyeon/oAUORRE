@@ -11,23 +11,48 @@ intractable, but its integer moments are available in closed form. This code com
 moments and uses them to approximate the density, distribution function, quantiles and tail
 probabilities of each coefficient. It also reproduces every table and figure in Section 6 of the paper.
 
-## Contents
+## Repository structure
 
-| File | Purpose |
-|---|---|
-| `oauorre.py` | The method: exact moments, cumulants and shrinkage exposure; PAN, Cornish–Fisher, Johnson-S<sub>U</sub> and saddlepoint approximations; simulation |
-| `datasets.py` | Loads and fits the five benchmark data sets |
-| `reproduce.py` | Runs the numerical study and writes tables (CSV) and figures (PNG) to `results/` |
-| `make_tables.py` | Converts the CSV files into LaTeX table bodies in `results/tex/` |
-| `data/` | The benchmark data sets |
+| Order | File or directory | Purpose |
+|---|---|---|
+| Setup | `requirements.txt` | Python dependencies |
+| Input | `data/` | Five benchmark data sets |
+| Input | `table_result/` | Five reference CSVs for the additional verification |
+| Core | `oauorre.py` | Exact moments, cumulants, density approximations and simulation |
+| Core | `datasets.py` | Loads and fits the benchmark data sets |
+| 1 | `reproduce.py` | Reproduces the paper's numerical results |
+| 2 | `make_supplement.py` | Generates the supplementary material |
+| 3 | `additional_computing.py` | Runs the four additional reviewer-requested verification checks |
+| Guide | [ADDITIONAL_COMPUTATIONS.md](ADDITIONAL_COMPUTATIONS.md) | Methods and output index of the additional verification |
 
-## Installation
+## Installation and execution order
 
-Python 3.10 or later:
+Run the following commands from the repository root. Python 3.10 or later
+is recommended.
 
+```bash
+# Setup: install dependencies (once)
+python3 -m pip install -r requirements.txt
+
+# Step 1: reproduce the main numerical study
+python3 reproduce.py
+
+# Step 2: generate the supplementary material
+python3 make_supplement.py
+
+# Step 3: reproduce the additional verification checks
+python3 additional_computing.py
 ```
-pip install -r requirements.txt
-```
+
+- `oauorre.py` and `datasets.py` are imported modules; they do not need to be run separately.
+- Step 2 requires Step 1.
+- Step 3 is independent of Steps 1–2 because its reference CSVs are included in
+  `table_result/`. It can be run directly after setup if only the additional
+  computations are needed.
+- All newly computed tables and figures are written to `results/`:
+  the main results directly, supplementary
+  material in `results/supplementary/`, and additional checks in
+  `results/revision2/`. The reference CSVs are not overwritten.
 
 ## Use with your own data
 
@@ -66,9 +91,8 @@ Points to keep in mind:
 ## Reproducing the paper
 
 ```
-python reproduce.py          # all parts, about 10 minutes; most of it is the inference part
-python reproduce.py data     # or selected parts: data, controlled, grid, sensitivity, inference
-python make_tables.py        # LaTeX tables, after all parts have been run
+python3 reproduce.py          # all parts; runtime depends on the machine
+python3 reproduce.py data     # alternatively, run selected parts: data, grid, controlled, sensitivity, inference
 ```
 
 | Paper | Output in `results/` | Part |
@@ -113,7 +137,7 @@ After running all parts of the numerical study, generate the submission-ready
 supplement (Tables S1–S5), the complete numerical CSV files and the truncation check:
 
 ```sh
-python make_supplement.py
+python3 make_supplement.py
 ```
 
 Outputs are written to `results/supplementary/`. Table S1 distinguishes exact
@@ -127,7 +151,7 @@ PAN4 results outside the positivity region are diagnostics only.
 To compare with the earlier revision's CSV files (optional):
 
 ```sh
-python make_supplement.py --baseline /path/to/earlier/results
+python3 make_supplement.py --baseline /path/to/earlier/results
 ```
 
 This additionally produces a per-column comparison CSV and a reproduction audit
@@ -139,13 +163,13 @@ excluded from the comparison.
 One script reproduces the four final verification checks:
 
 ```sh
-python3 revision2.py
+python3 additional_computing.py
 ```
 
-Run a selected check, for example `python3 revision2.py hankel`, or use
-`python3 revision2.py --skip-full-lr` to omit the longer LR table rerun.
+Run a selected check, for example `python3 additional_computing.py hankel`, or use
+`python3 additional_computing.py --skip-full-lr` to omit the longer LR table rerun.
 Results are isolated in `results/revision2/`, with separate folders for
 Hankel/Hermite, Monte Carlo precision, Lugannani–Rice and residual degrees
 of freedom. The original CSV snapshots used for LR reproduction comparisons
-are in `reference/first_revision/`. See [REVISION2.md](REVISION2.md) for
+are in `table_result/`. See [ADDITIONAL_COMPUTATIONS.md](ADDITIONAL_COMPUTATIONS.md) for
 the complete output index, commands, scope and limitations.
